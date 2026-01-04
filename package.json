@@ -1,0 +1,21 @@
+{
+  "name": "savoria-functions",
+  "description": "Cloud Functions for Savoria app (AI recipe generation, moderation, utilities)",
+  "scripts": {
+    "lint": "eslint . || true",
+    "test": "node ./test/generateRecipe.test.js && node ./test/generateRecipeParsing.test.js && node ./test/firestore.rules.test.js",
+    "test:emulator": "firebase emulators:exec --project=savoria-44bba --only functions,firestore,auth,storage \"node ./test/emulatorIntegration.test.js\""
+  },
+  "engines": {
+    "node": "18"
+  },
+  "dependencies": {
+    "firebase-admin": "^11.6.0",
+    "firebase-functions": "^4.4.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.50.0",
+    "@firebase/rules-unit-testing": "^3.5.0"
+  }
+}
