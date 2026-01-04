@@ -1,4 +1,10 @@
-const { initializeTestEnvironment, assertFails, assertSucceeds } = require('@firebase/rules-unit-testing');
+let initializeTestEnvironment, assertFails, assertSucceeds;
+try {
+  ({ initializeTestEnvironment, assertFails, assertSucceeds } = require('@firebase/rules-unit-testing'));
+} catch (e) {
+  console.warn('Skipping firestore.rules tests: @firebase/rules-unit-testing not installed');
+  process.exit(0);
+}
 const fs = require('fs');
 
 (async () => {

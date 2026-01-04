@@ -81,6 +81,7 @@ async function generateRecipeHandler(data, context, opts = {}) {
     const last = rateSnap.data().lastCall || 0;
     if (now - last < MIN_SECONDS_BETWEEN_CALLS * 1000) {
       functions.logger.warn('rate_limit', { uid, lastCall: last, now });
+      throw new Error('resource-exhausted: Rate limit exceeded, please wait before calling again.');
     }
   }
   await rateRef.set({ lastCall: now }, { merge: true });
